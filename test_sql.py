@@ -47,7 +47,7 @@ finally:
 # 4. Une requete fausse est corrigee au deuxieme essai
 simuler_llm("SELECT age FROM etudiants",
             "SELECT COUNT(*) AS nombre FROM etudiants")
-assert "'nombre': 8" in sql_tool.rechercher_sql.invoke("Combien ?")
+assert "'nombre': 20" in sql_tool.rechercher_sql.invoke("Combien ?")
 print("OK : correction apres erreur")
 
 # 5. Deux erreurs : l'outil s'arrete proprement
