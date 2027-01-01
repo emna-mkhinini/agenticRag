@@ -1,3 +1,4 @@
+
 # Agent UniGuide :
 #
 #   question -> agent -> reponse
@@ -8,15 +9,20 @@
 import os
 
 from dotenv import load_dotenv
-from langchain_core.messages import HumanMessage, SystemMessage
+from langchain_core.messages import (
+    HumanMessage, RemoveMessage, SystemMessage
+)
 from langchain_groq import ChatGroq
 from langgraph.graph import END, START, MessagesState, StateGraph
 from langgraph.prebuilt import ToolNode
+
+from src.reflection import verifier_reponse
 
 load_dotenv()
 
 # Nombre maximum de tours de recherche par question
 MAX_RECHERCHES = 4
+MAX_CORRECTIONS = 1
 
 PROMPT_AGENT = """
 Tu es UniGuide, un assistant sur les etudes universitaires en Tunisie.
@@ -35,9 +41,10 @@ Regles :
 """
 
 
-# Etat du graphe : les messages + le nombre de recherches
+# Etat du graphe : les messages + les compteurs
 class Etat(MessagesState):
     recherches: int
+    corrections: int
 
 
 # Importes ici car l'outil documents charge un modele assez lourd
@@ -81,23 +88,76 @@ def creer_agent(outils=None, llm=None):
         if reponse.tool_calls:
             recherches += 1
 
-        return {"messages": [reponse], "recherches": recherches}
+        return {
+            "messages": [reponse],
+            "recherches": recherches
+        }
 
-    # Apres l'agent : lancer l'outil demande, ou terminer
+    # Noeud 3 : verifie la reponse, et demande une correction si besoin
+    def reflection(etat):
+        probleme = verifier_reponse(llm, etat["messages"])
+
+        if not probleme:
+            return {}
+
+        mauvaise = etat["messages"][-1]
+
+        return {
+            "messages": [
+                RemoveMessage(id=mauvaise.id),
+                SystemMessage(
+                    f"Ta reponse precedente :\n{mauvaise.content}\n\n"
+                    f"Verification : {probleme}\n"
+                    "Cherche encore si necessaire, puis donne une reponse "
+                    "corrigee, sans parler de cette verification."
+                )
+            ],
+            "corrections": etat["corrections"] + 1
+        }
+
+    # Apres l'agent : lancer l'outil demande, verifier, ou terminer
     def choisir_suite(etat):
         if etat["messages"][-1].tool_calls:
             return "outils"
+
+        if etat["corrections"] >= MAX_CORRECTIONS:
+            return END
+
+        return "reflection"
+
+    # Apres la reflection : corriger, ou terminer
+    def corriger_ou_finir(etat):
+        if isinstance(etat["messages"][-1], SystemMessage):
+            return "agent"
 
         return END
 
     graphe = StateGraph(Etat)
 
     graphe.add_node("agent", agent)
+
     # Noeud 2 : execute les outils demandes par le LLM
-    graphe.add_node("outils", ToolNode(outils, handle_tool_errors=True))
+    graphe.add_node(
+        "outils",
+        ToolNode(outils, handle_tool_errors=True)
+    )
+
+    graphe.add_node("reflection", reflection)
 
     graphe.add_edge(START, "agent")
-    graphe.add_conditional_edges("agent", choisir_suite, ["outils", END])
+
+    graphe.add_conditional_edges(
+        "agent",
+        choisir_suite,
+        ["outils", "reflection", END]
+    )
+
+    graphe.add_conditional_edges(
+        "reflection",
+        corriger_ou_finir,
+        ["agent", END]
+    )
+
     graphe.add_edge("outils", "agent")
 
     return graphe.compile()
@@ -107,7 +167,8 @@ def creer_agent(outils=None, llm=None):
 def poser_question(agent, question):
     etat = agent.invoke({
         "messages": [HumanMessage(question)],
-        "recherches": 0
+        "recherches": 0,
+        "corrections": 0
     })
 
     return etat["messages"]
