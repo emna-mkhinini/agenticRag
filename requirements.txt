@@ -11,3 +11,5 @@ langgraph
 langchain-core
 langchain-groq
 ddgs
+matplotlib
+mcp<2
