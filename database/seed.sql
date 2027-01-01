@@ -5,15 +5,15 @@ INSERT INTO filieres (id, nom, capacite) VALUES
 (2, 'Licence Gestion', 80),
 (3, 'Licence Anglais', 40);
 
-INSERT INTO etudiants (id, nom, niveau, filiere_id) VALUES
-(1, 'Amine Trabelsi', 1, 1),
-(2, 'Sarra Gharbi', 1, 1),
-(3, 'Youssef Jlassi', 2, 1),
-(4, 'Mariem Ayari', 1, 2),
-(5, 'Omar Chebbi', 2, 2),
-(6, 'Nour Hamdi', 3, 2),
-(7, 'Rania Mejri', 1, 3),
-(8, 'Karim Zouari', 2, 3);
+INSERT INTO etudiants (id, nom, niveau, credits_valides, filiere_id) VALUES
+(1, 'Amine Trabelsi', 1, 60, 1),
+(2, 'Sarra Gharbi', 1, 30, 1),
+(3, 'Youssef Jlassi', 2, 60, 1),
+(4, 'Mariem Ayari', 1, 60, 2),
+(5, 'Omar Chebbi', 2, 30, 2),
+(6, 'Nour Hamdi', 3, 60, 2),
+(7, 'Rania Mejri', 1, 60, 3),
+(8, 'Karim Zouari', 2, 30, 3);
 
 INSERT INTO notes (etudiant_id, matiere, coefficient, note) VALUES
 (1, 'Algorithmique', 3, 14), (1, 'Mathematiques', 2, 11), (1, 'Anglais', 1, 13),

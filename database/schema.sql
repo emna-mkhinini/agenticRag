@@ -15,6 +15,8 @@ CREATE TABLE etudiants (
     id INTEGER PRIMARY KEY,
     nom TEXT NOT NULL,
     niveau INTEGER NOT NULL CHECK (niveau BETWEEN 1 AND 3),
+    -- credits obtenus cette annee, sur 60
+    credits_valides INTEGER NOT NULL CHECK (credits_valides BETWEEN 0 AND 60),
     filiere_id INTEGER NOT NULL,
     FOREIGN KEY (filiere_id) REFERENCES filieres(id)
 );

@@ -92,7 +92,7 @@ def executer_sql(requete):
 @tool
 def rechercher_sql(question: str) -> str:
     """Interroge la base de donnees des etudiants : filieres, capacites,
-    niveaux, notes et moyennes. A utiliser pour les chiffres et les
+    niveaux, credits valides, notes et moyennes. A utiliser pour les chiffres et les
     informations sur un etudiant ou une filiere, pas pour les reglements."""
 
     correction = ""
