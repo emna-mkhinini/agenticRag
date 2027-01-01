@@ -10,6 +10,7 @@ NOMS_OUTILS = {
     "rechercher_sql": "Base de données",
     "rechercher_documents": "Documents PDF",
     "rechercher_web": "Web",
+    "demander_conseiller": "Agent conseiller",
 }
 
 st.set_page_config(page_title="UniGuide", page_icon="🎓")
