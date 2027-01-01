@@ -10,13 +10,6 @@
 | 6. Rapport | Architecture, SQL, performances | Problématique, Documents/Web, tests, limites |
 | 7. Bonus | Serveur MCP (+1) | Agent supplémentaire (+2) |
 
-## Avancement
-
-- [x] Emna : base SQL
-- [x] Emna : `src/sql_tool.py`
-- [ ] Ines : `src/doc_tool.py`
-- [ ] Ines : `src/web_tool.py`
-
 ## Méthode de travail
 
 Chacune travaille sur sa branche, avec son propre compte GitHub,

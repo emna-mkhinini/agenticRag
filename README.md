@@ -1,209 +1,177 @@
-# UniGuide RAG
+# UniGuide : assistant Agentic RAG multi-sources
 
-## 1. Présentation du projet
+UniGuide répond aux questions sur les études universitaires en Tunisie.
+Un agent choisit lui-même où chercher : dans des documents officiels (PDF),
+dans une base de données SQL ou sur le Web. Il peut combiner plusieurs
+sources pour une seule question.
 
-UniGuide RAG est un assistant intelligent basé sur
-l'architecture Retrieval-Augmented Generation (RAG).
+Ce projet fait évoluer notre RAG classique vers un système agentique.
 
-Il permet de répondre aux questions relatives à la
-réglementation universitaire tunisienne en exploitant
-un corpus de documents officiels.
+## Exemples de questions
 
-## 2. Objectifs
+| Question | Source utilisée |
+|---|---|
+| Combien de crédits faut-il pour passer en deuxième année ? | Documents |
+| Combien d'étudiants y a-t-il en Licence Gestion ? | SQL |
+| Quel est le site officiel de l'orientation universitaire ? | Web |
+| Est-ce que Sarra Gharbi peut passer en deuxième année ? | SQL et documents |
+| Comment Sarra Gharbi peut-elle atteindre la moyenne ? | Agent conseiller |
 
-- Rechercher des informations dans des documents PDF.
-- Générer des réponses basées sur les documents.
-- Citer les sources et les numéros de pages.
-- Refuser les questions hors contexte.
-- Améliorer la recherche grâce au Hybrid Search.
+Les étudiants et leurs notes sont fictifs.
 
-## 3. Technologies utilisées
+## Architecture
 
-- Python
-- PyMuPDF
-- LangChain Text Splitters
-- Sentence Transformers
-- FAISS
-- BM25
-- Reciprocal Rank Fusion (RRF)
-- Groq API
-- Streamlit
+Nous avons choisi l'architecture 1 : un agent principal avec trois outils.
+Un agent supplémentaire, le conseiller, est appelé comme un outil.
 
-## 4. Corpus documentaire
-
-Le corpus contient trois documents officiels :
-
-| Document | Nombre de pages |
-|---|---:|
-| loi_enseignement.pdf | 7 |
-| evaluation_passage.pdf | 4 |
-| regime_licence.pdf | 7 |
-| Total | 18 |
-
-Nombre de chunks : 129.
-
-Taille des chunks : 800 caractères.
-
-Chevauchement : 150 caractères.
-
-## 5. Architecture RAG
-
-1. Chargement des documents PDF.
-2. Extraction et prétraitement du texte.
-3. Découpage en chunks avec métadonnées.
-4. Génération des embeddings.
-5. Indexation et stockage avec FAISS.
-6. Recherche hybride FAISS et BM25.
-7. Enrichissement du contexte.
-8. Génération de la réponse avec Groq.
-
-## 6. Fonctionnalité avancée
-
-La recherche hybride combine :
-
-- La recherche sémantique avec FAISS.
-- La recherche lexicale avec BM25.
-- La fusion des classements avec RRF.
-
-Les cinq meilleurs chunks sont sélectionnés par défaut.
-
-Les chunks voisins sont ajoutés pour enrichir le contexte.
-
-## 7. Modèles utilisés
-
-Modèle d'embeddings :
-
-paraphrase-multilingual-MiniLM-L12-v2
-
-Dimension : 384.
-
-Modèle de génération :
-
-openai/gpt-oss-20b
-
-Fournisseur : Groq.
-
-## 8. Structure du projet
-
-```text
-UniGuideRAG/
-├── data/
-├── indexes/
-│   ├── index.faiss
-│   └── chunks.json
-├── src/
-│   ├── __init__.py
-│   ├── loader.py
-│   ├── preprocessing.py
-│   ├── chunking.py
-│   ├── embeddings.py
-│   ├── vector_store.py
-│   ├── retrieval.py
-│   ├── hybrid_search.py
-│   ├── context.py
-│   └── generator.py
-├── app.py
-├── main.py
-├── run_tests.py
-├── verify_corpus.py
-├── requirements.txt
-├── .env.example
-├── .gitignore
-└── README.md
+```mermaid
+flowchart TD
+    Q[Question] --> G{Guardrails}
+    G -- refusée --> T[Trace]
+    G -- acceptée --> A[Agent principal]
+    A <--> S[(SQL)]
+    A <--> D[Documents PDF]
+    A <--> W[Web]
+    A <--> C[Agent conseiller]
+    A --> R{Reflection}
+    R -- à corriger --> A
+    R -- correcte --> T
+    T --> F[Réponse]
 ```
 
-## 9. Installation
+| Élément | Rôle | Fichier |
+|---|---|---|
+| Agent principal | Choisit les outils et rédige la réponse (LangGraph) | `src/agent.py` |
+| Outil SQL | Transforme la question en requête SQL, en lecture seule | `src/sql_tool.py` |
+| Outil documents | Recherche hybride FAISS et BM25 du RAG classique | `src/doc_tool.py` |
+| Outil Web | Recherche avec DuckDuckGo et donne les liens | `src/web_tool.py` |
+| Agent conseiller | Calcule les notes à obtenir et donne des conseils | `src/conseiller.py` |
+| Reflection | Compare la réponse aux résultats et demande une correction | `src/reflection.py` |
+| Guardrails | Refuse les questions vides, trop longues ou dangereuses | `src/guardrails.py` |
+| Traces | Enregistre les actions, les résultats et la durée | `src/traces.py` |
 
-Créer un environnement virtuel :
+L'agent garde les trois dernières questions de la conversation en mémoire.
+Il est limité à 4 tours de recherche et à 1 correction par question.
 
-```bash
-python -m venv venv
-```
+## Installation
 
-Activation sous Windows PowerShell :
+Il faut Python 3.12 ou plus et une clé API Groq gratuite
+([console.groq.com/keys](https://console.groq.com/keys)).
 
 ```powershell
-.\venv\Scripts\Activate.ps1
+git clone https://github.com/emna-mkhinini/agenticRag.git
+cd agenticRag
+python -m venv venv
+.\venv\Scripts\python.exe -m pip install -r requirements.txt
+Copy-Item .env.example .env
 ```
 
-Installer les dépendances :
+Ouvrir ensuite `.env` et remplacer `your_api_key_here` par la clé.
 
-```bash
-pip install -r requirements.txt
+La base de données et l'index des documents sont déjà dans le dépôt.
+Pour les recréer :
+
+```powershell
+.\venv\Scripts\python.exe creer_base.py
+.\venv\Scripts\python.exe -X utf8 main.py
 ```
 
-Créer un fichier .env à partir de .env.example.
+## Utilisation
 
-Ajouter une clé API Groq personnelle.
-
-## 10. Exécution
-
-Construire les index :
-
-```bash
-python main.py
+```powershell
+.\venv\Scripts\python.exe -m streamlit run app.py
 ```
 
-Lancer l'application :
+L'interface s'ouvre sur http://localhost:8501. Sous chaque réponse,
+« Étapes de l'agent » montre les recherches et leurs résultats.
 
-```bash
-streamlit run app.py
+L'ancien RAG classique est toujours disponible :
+
+```powershell
+.\venv\Scripts\python.exe -m streamlit run app_classique.py
 ```
 
-Ouvrir dans le navigateur :
+## Base de données
 
-http://localhost:8501
+La base SQLite contient trois tables reliées par des clés étrangères :
 
-## 11. Tests
-
-```bash
-python -X utf8 run_tests.py
+```text
+filieres (3) --< etudiants (8) --< notes (24)
 ```
 
-Les cinq scénarios évalués sont :
+Scripts : `database/schema.sql` (création) et `database/seed.sql`
+(données).
 
-- T1 : Question explicite.
-- T2 : Question explicite.
-- T3 : Question multi-passages.
-- T4 : Reformulation.
-- T5 : Information absente du corpus.
+## Tests
 
-Les cinq scénarios ont produit les réponses attendues
-sur plusieurs exécutions.
+Tests rapides, sans clé Groq :
 
-Une erreur de connexion à Groq a été observée lors
-d'une exécution du test T4.
+```powershell
+.\venv\Scripts\python.exe test_sql.py
+.\venv\Scripts\python.exe test_agent.py
+.\venv\Scripts\python.exe test_reflection.py
+.\venv\Scripts\python.exe test_memoire.py
+.\venv\Scripts\python.exe test_guardrails.py
+.\venv\Scripts\python.exe test_conseiller.py
+.\venv\Scripts\python.exe test_mcp.py
+```
 
-## 12. Fonctionnalités de l'interface
+Tests fonctionnels avec le vrai LLM :
 
-- Saisie des questions.
-- Affichage des réponses.
-- Affichage des sources et des pages.
-- Diagnostic des chunks récupérés.
-- Affichage des scores hybrides.
-- Historique des conversations pendant la session.
-- Suppression de l'historique.
-- Refus des questions hors contexte.
+```powershell
+.\venv\Scripts\python.exe -X utf8 tests_fonctionnels.py
+```
 
-## 13. Limites et perspectives
+Les résultats sont dans
+[evaluation/tests_fonctionnels.md](evaluation/tests_fonctionnels.md).
 
-Certains chunks récupérés peuvent être non pertinents.
+## Comparaison avec le RAG classique
 
-La génération dépend de la disponibilité de l'API Groq.
+Les deux systèmes répondent aux mêmes questions
+([evaluation/questions.json](evaluation/questions.json)), avec le même modèle.
 
-L'identification des citations dépend du format
-de la réponse générée.
+```powershell
+.\venv\Scripts\python.exe -X utf8 comparaison.py
+.\venv\Scripts\python.exe -X utf8 graphiques.py
+```
 
-Une amélioration possible consiste à intégrer
-un modèle de reranking et à améliorer le prétraitement.
+La première commande mesure le temps, les tokens et les appels au LLM.
+La deuxième crée les tableaux et les graphiques dans `evaluation/`.
 
-## 14. Réalisé par
+## Serveur MCP
 
-- Nom et prénom du premier étudiant
-- Nom et prénom du deuxième étudiant
+`serveur_mcp.py` permet à une autre application de lire la base de données.
+Il donne deux outils : `structure_base` et `interroger_base`
+(requêtes SELECT seulement).
 
-École Polytechnique de Sousse
+Exemple de configuration pour Claude Desktop, avec le chemin du projet :
 
-Cycle ingénieur - Data Science
+```json
+{
+  "mcpServers": {
+    "uniguide": {
+      "command": "C:\\chemin\\agenticRag\\venv\\Scripts\\python.exe",
+      "args": ["C:\\chemin\\agenticRag\\serveur_mcp.py"]
+    }
+  }
+}
+```
 
-Année universitaire : 2026-2027
+## Limites
+
+- Le quota gratuit de Groq limite le nombre de questions par jour et peut
+  ralentir les réponses.
+- L'agent fait plusieurs appels au LLM par question : il est plus lent et
+  plus coûteux que le RAG classique.
+- La reflection réduit les erreurs, mais ne les supprime pas toutes.
+- La mémoire est effacée quand l'application s'arrête.
+
+## Réalisé par
+
+- Emna Mkhinini
+- Ines Hamila
+
+La répartition du travail est dans [REPARTITION.md](REPARTITION.md).
+
+École Polytechnique de Sousse, 5ème année Génie Informatique DS.
+Module Prompt Engineering & Agentic IA, année universitaire 2026-2027.
