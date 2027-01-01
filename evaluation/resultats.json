@@ -321,5 +321,24 @@
     "appels_llm": 1,
     "tokens_entree": 2310,
     "tokens_sortie": 121
+  },
+  "M5-agent": {
+    "id": "M5",
+    "partie": "toutes",
+    "question": "Donne la moyenne de Rania Mejri, la moyenne exigée pour passer, et le site officiel de l'orientation universitaire en Tunisie.",
+    "attendu": "12,17 ; 10/20 ; orientation.tn",
+    "systeme": "agent",
+    "modele": "openai/gpt-oss-120b",
+    "reponse": "- Moyenne de **Rania Mejri** : **12.166666666666666** / 20【{\"nom\":\"Rania Mejri\",\"moyenne\":12.166666666666666}】  \n- Moyenne exigée pour valider une année de licence en Tunisie : **10 / 20** (une moyenne inférieure à 10 empêche la validation)【{\"source\":\"evaluation_passage.pdf\",\"page\":3,\"extrait\":\"Tout étudiant ayant obtenu une moyenne égale à 10/20 ... ne peut être déclaré admis.\"}】  \n- Site officiel de l’orientation universitaire en Tunisie : **https://www.orientation.tn**【{\"title\":\"www.orientation.tn : site de l'orientation universitaire en ...\",\"url\":\"https://www.orientation.tn\"}】",
+    "outils": [
+      "rechercher_sql",
+      "rechercher_documents",
+      "rechercher_web"
+    ],
+    "temps": 11.95,
+    "attente": 14.26,
+    "appels_llm": 7,
+    "tokens_entree": 10352,
+    "tokens_sortie": 1495
   }
 }

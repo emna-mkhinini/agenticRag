@@ -16,12 +16,12 @@ Moyennes sur 5 questions : D1, D2, D3, D4, D5.
 
 ## Questions qui demandent SQL ou le Web
 
-Moyennes sur 4 questions : M1, M2, M3, M4.
+Moyennes sur 5 questions : M1, M2, M3, M4, M5.
 
 | Mesure | RAG classique | Agent |
 |---|---:|---:|
-| Temps moyen (s) | 0,4 | 2,82 |
-| Appels au LLM | 1 | 4,5 |
-| Tokens (entrée + sortie) | 2 659 | 4 001 |
+| Temps moyen (s) | 0,38 | 4,64 |
+| Appels au LLM | 1 | 5 |
+| Tokens (entrée + sortie) | 2 614 | 5 570 |
 
 ![Questions qui demandent SQL ou le Web](comparaison_toutes.png)
