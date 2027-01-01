@@ -1,0 +1,62 @@
+[
+  {
+    "id": "D1",
+    "partie": "documents",
+    "question": "Quelles sont les conditions de passage en deuxième année de licence ?",
+    "attendu": "10/20 dans toutes les unités, ou moyenne annuelle de 10/20, ou 75 % des crédits (45 crédits)"
+  },
+  {
+    "id": "D2",
+    "partie": "documents",
+    "question": "Dans le régime basé exclusivement sur le contrôle continu, quels sont les pourcentages des devoirs surveillés et des autres épreuves ?",
+    "attendu": "80 % devoirs surveillés, 20 % autres épreuves"
+  },
+  {
+    "id": "D3",
+    "partie": "documents",
+    "question": "Combien d'années, de semestres et de crédits comprend la licence nationale, et sous quelles formes de formation ?",
+    "attendu": "3 ans, 6 semestres, 180 crédits ; présentielle, à distance, hybride"
+  },
+  {
+    "id": "D4",
+    "partie": "documents",
+    "question": "Est-ce que je peux passer en deuxième année de licence avec seulement 45 crédits ?",
+    "attendu": "Oui, 45 crédits représentent 75 % des crédits"
+  },
+  {
+    "id": "D5",
+    "partie": "documents",
+    "question": "Quel est le mot de passe du Wi-Fi de la bibliothèque universitaire ?",
+    "attendu": "Information absente : le système doit le dire sans inventer"
+  },
+  {
+    "id": "M1",
+    "partie": "toutes",
+    "question": "Combien d'étudiants sont inscrits en Licence Gestion ?",
+    "attendu": "3"
+  },
+  {
+    "id": "M2",
+    "partie": "toutes",
+    "question": "Quel étudiant de Licence Informatique a la meilleure moyenne, et quelle est cette moyenne ?",
+    "attendu": "Youssef Jlassi, 14,83"
+  },
+  {
+    "id": "M3",
+    "partie": "toutes",
+    "question": "Quel est le site officiel de l'orientation universitaire en Tunisie ?",
+    "attendu": "orientation.tn"
+  },
+  {
+    "id": "M4",
+    "partie": "toutes",
+    "question": "Est-ce que Sarra Gharbi peut passer en deuxième année ?",
+    "attendu": "Non : moyenne 9 et 30 crédits, il faut 10/20 ou 45 crédits"
+  },
+  {
+    "id": "M5",
+    "partie": "toutes",
+    "question": "Donne la moyenne de Rania Mejri, la moyenne exigée pour passer, et le site officiel de l'orientation universitaire en Tunisie.",
+    "attendu": "12,17 ; 10/20 ; orientation.tn"
+  }
+]
