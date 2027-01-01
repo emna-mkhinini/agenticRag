@@ -7,3 +7,5 @@ streamlit
 groq
 python-dotenv
 numpy
+langchain-core
+langchain-groq
