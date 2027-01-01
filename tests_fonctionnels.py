@@ -99,6 +99,9 @@ def verifier(scenario, outils, reponse):
     # 12.83 et 12,83 sont acceptes
     reponse = reponse.replace(".", ",").lower()
 
+    if "une erreur est survenue" in reponse:
+        return "ERREUR : le LLM n'a pas repondu"
+
     for outil in scenario["outils"]:
         if outil not in outils:
             return f"A REVOIR : {outil} non utilise"
