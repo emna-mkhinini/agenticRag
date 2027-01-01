@@ -10,9 +10,10 @@ import os
 
 from dotenv import load_dotenv
 from langchain_core.messages import (
-    HumanMessage, RemoveMessage, SystemMessage
+    AIMessage, HumanMessage, RemoveMessage, SystemMessage
 )
 from langchain_groq import ChatGroq
+from langgraph.checkpoint.memory import InMemorySaver
 from langgraph.graph import END, START, MessagesState, StateGraph
 from langgraph.prebuilt import ToolNode
 
@@ -23,6 +24,9 @@ load_dotenv()
 # Nombre maximum de tours de recherche par question
 MAX_RECHERCHES = 4
 MAX_CORRECTIONS = 1
+
+# Nombre d'anciens messages gardes (3 questions + 3 reponses)
+MAX_ANCIENS = 6
 
 PROMPT_AGENT = """
 Tu es UniGuide, un assistant sur les etudes universitaires en Tunisie.
@@ -45,6 +49,30 @@ Regles :
 class Etat(MessagesState):
     recherches: int
     corrections: int
+
+
+# Separe les anciens messages et ceux de la derniere question
+def separer_messages(messages):
+    debut = max(
+        i for i, message in enumerate(messages)
+        if isinstance(message, HumanMessage)
+    )
+
+    return messages[:debut], messages[debut:]
+
+
+# Memoire : on garde les anciennes questions et reponses,
+# sans les anciens resultats d'outils, pour economiser les tokens
+def preparer_memoire(messages):
+    anciens, actuels = separer_messages(messages)
+
+    anciens = [
+        message for message in anciens
+        if isinstance(message, HumanMessage)
+        or (isinstance(message, AIMessage) and not message.tool_calls)
+    ]
+
+    return anciens[-MAX_ANCIENS:] + actuels
 
 
 # Importes ici car l'outil documents charge un modele assez lourd
@@ -73,7 +101,8 @@ def creer_agent(outils=None, llm=None):
 
     # Noeud 1 : le LLM choisit un outil ou donne la reponse
     def agent(etat):
-        messages = [SystemMessage(PROMPT_AGENT)] + etat["messages"]
+        messages = [SystemMessage(PROMPT_AGENT)]
+        messages += preparer_memoire(etat["messages"])
 
         if etat["recherches"] >= MAX_RECHERCHES:
             messages.append(SystemMessage(
@@ -160,18 +189,32 @@ def creer_agent(outils=None, llm=None):
 
     graphe.add_edge("outils", "agent")
 
-    return graphe.compile()
+    # Le checkpointer garde les messages de chaque conversation
+    return graphe.compile(checkpointer=InMemorySaver())
 
 
-# Pose une question et retourne tous les messages
-def poser_question(agent, question):
-    etat = agent.invoke({
-        "messages": [HumanMessage(question)],
-        "recherches": 0,
-        "corrections": 0
-    })
+# Pose une question et retourne les messages de cette question.
+# Le meme nom de conversation permet de garder la memoire.
+def poser_question(agent, question, conversation="defaut"):
+    try:
+        etat = agent.invoke(
+            {
+                "messages": [HumanMessage(question)],
+                "recherches": 0,
+                "corrections": 0
+            },
+            config={"configurable": {"thread_id": conversation}}
+        )
 
-    return etat["messages"]
+    except Exception as erreur:
+        print(f"Erreur de l'agent : {erreur}")
+
+        return [
+            HumanMessage(question),
+            AIMessage("Desole, une erreur est survenue. Reessaie plus tard.")
+        ]
+
+    return separer_messages(etat["messages"])[1]
 
 
 # Outils utilises, dans l'ordre
@@ -189,7 +232,7 @@ if __name__ == "__main__":
 
     for question in [
         "Quelle est la moyenne generale de Sarra Gharbi ?",
-        "Est-ce que Sarra Gharbi peut passer en deuxieme annee ?",
+        "Est-ce qu'elle peut passer en deuxieme annee ?",
     ]:
         messages = poser_question(agent, question)
 

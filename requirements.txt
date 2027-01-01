@@ -10,3 +10,4 @@ numpy
 langgraph
 langchain-core
 langchain-groq
+ddgs
