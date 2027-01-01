@@ -1,0 +1,325 @@
+{
+  "D1-classique": {
+    "id": "D1",
+    "partie": "documents",
+    "question": "Quelles sont les conditions de passage en deuxième année de licence ?",
+    "attendu": "10/20 dans toutes les unités, ou moyenne annuelle de 10/20, ou 75 % des crédits (45 crédits)",
+    "systeme": "classique",
+    "modele": "openai/gpt-oss-120b",
+    "reponse": "Les conditions de passage en deuxième année de licence sont précisées à l’article 28 du **régime de la licence** :\n\n- **Note minimale** : l’étudiant doit obtenir une note ≥ 10/20 dans **toutes les unités d’enseignement** de l’année universitaire concernée.  \n- **Moyenne annuelle** : il peut également valider l’année par **compensation**, c’est‑à‑dire obtenir une **moyenne annuelle ≥ 10/20** en tenant compte de toutes les unités (l’unité validée par compensation reste liée à son parcours).  \n- **Système de crédits** : le passage est possible **si l’étudiant obtient au moins 75 % des crédits de la première année**, soit **45 crédits minimum**.\n\nCes dispositions figurent dans le **document « regime_licence.pdf », article 28, page 6** (et le détail du système de crédits est repris à la page 6, article 28‑suite).",
+    "outils": [
+      "rechercher_documents"
+    ],
+    "temps": 0.74,
+    "attente": 0.61,
+    "appels_llm": 1,
+    "tokens_entree": 2510,
+    "tokens_sortie": 418
+  },
+  "D1-agent": {
+    "id": "D1",
+    "partie": "documents",
+    "question": "Quelles sont les conditions de passage en deuxième année de licence ?",
+    "attendu": "10/20 dans toutes les unités, ou moyenne annuelle de 10/20, ou 75 % des crédits (45 crédits)",
+    "systeme": "agent",
+    "modele": "openai/gpt-oss-120b",
+    "reponse": "**Conditions de passage de la 1ᵉ à la 2ᵉ année de licence (Tunisie)**  \n\nLe règlement prévoit trois voies possibles ; il suffit d’en satisfaire une seule :\n\n1. **Note minimale** – obtenir **≥ 10/20** dans **toutes les unités d’enseignement** de l’année universitaire ;  \n2. **Moyenne annuelle** – obtenir une **moyenne ≥ 10/20** en compensant les notes de toutes les unités ;  \n3. **Système de crédits** – valider **au moins 75 % des crédits** de la première année, soit **45 crédits minimum**.\n\n**Sources**  \n- Art. 28 du *régime de la licence* : passage annuel par note ≥ 10/20 ou moyenne ≥ 10/20 [Chunk 122].  \n- Art. 28‑29 du même texte : passage par le système de crédits, 75 % des crédits (≥ 45 crédits) [Chunk 123].",
+    "outils": [
+      "rechercher_documents"
+    ],
+    "temps": 2.17,
+    "attente": 18.29,
+    "appels_llm": 4,
+    "tokens_entree": 6358,
+    "tokens_sortie": 1493
+  },
+  "D2-classique": {
+    "id": "D2",
+    "partie": "documents",
+    "question": "Dans le régime basé exclusivement sur le contrôle continu, quels sont les pourcentages des devoirs surveillés et des autres épreuves ?",
+    "attendu": "80 % devoirs surveillés, 20 % autres épreuves",
+    "systeme": "classique",
+    "modele": "openai/gpt-oss-120b",
+    "reponse": "Dans le régime d’évaluation basé exclusivement sur le contrôle continu, les taux sont :\n\n- **80 %** pour les devoirs surveillés  \n- **20 %** pour les autres modes d’épreuves (exposés, travaux pratiques, épreuves orales, etc.)\n\n*Source : regime_licence.pdf, page 6* (voir Chunk 121).",
+    "outils": [
+      "rechercher_documents"
+    ],
+    "temps": 0.74,
+    "attente": 13.66,
+    "appels_llm": 1,
+    "tokens_entree": 2239,
+    "tokens_sortie": 221
+  },
+  "D2-agent": {
+    "id": "D2",
+    "partie": "documents",
+    "question": "Dans le régime basé exclusivement sur le contrôle continu, quels sont les pourcentages des devoirs surveillés et des autres épreuves ?",
+    "attendu": "80 % devoirs surveillés, 20 % autres épreuves",
+    "systeme": "agent",
+    "modele": "openai/gpt-oss-120b",
+    "reponse": "Dans le régime d’évaluation **exclusivement basé sur le contrôle continu**, les taux sont :\n\n- **80 %** pour les **devoirs surveillés**  \n- **20 %** pour les **autres modalités d’épreuves** (exercices, travaux pratiques, exposés, oraux, etc.)\n\n**Source** : *Régime de licence* – article 26‑27, page 6 – « les taux suivants : 80 % pour les devoirs surveillés, 20 % pour les autres modes d’épreuves ».",
+    "outils": [
+      "rechercher_documents"
+    ],
+    "temps": 0.88,
+    "attente": 37.74,
+    "appels_llm": 3,
+    "tokens_entree": 4416,
+    "tokens_sortie": 483
+  },
+  "D3-classique": {
+    "id": "D3",
+    "partie": "documents",
+    "question": "Combien d'années, de semestres et de crédits comprend la licence nationale, et sous quelles formes de formation ?",
+    "attendu": "3 ans, 6 semestres, 180 crédits ; présentielle, à distance, hybride",
+    "systeme": "classique",
+    "modele": "openai/gpt-oss-120b",
+    "reponse": "La licence nationale s’étudie **sur trois ans**, soit **six semestres**, pour un total de **180 crédits** .  \nElle peut être organisée sous trois formes de formation :  \n\n- **formation présentielle** ;  \n- **formation à distance** ;  \n- **formation hybride** (mixte présentiel + distance).  \n\n**Sources** : *regime_licence.pdf*, page 2 (Art. 4 et Art. 5).",
+    "outils": [
+      "rechercher_documents"
+    ],
+    "temps": 0.7,
+    "attente": 14.76,
+    "appels_llm": 1,
+    "tokens_entree": 1857,
+    "tokens_sortie": 365
+  },
+  "D3-agent": {
+    "id": "D3",
+    "partie": "documents",
+    "question": "Combien d'années, de semestres et de crédits comprend la licence nationale, et sous quelles formes de formation ?",
+    "attendu": "3 ans, 6 semestres, 180 crédits ; présentielle, à distance, hybride",
+    "systeme": "agent",
+    "modele": "openai/gpt-oss-120b",
+    "reponse": "- **Durée** : 3 ans après le baccalauréat.  \n- **Semestres** : 6 semestres (2 semestres par année).  \n- **Crédits** : 180 crédits (ECTS) répartis sur les six semestres ; chaque semestre comprend jusqu’à 6 unités d’enseignement représentant 30 crédits 【Chunk 94】.  \n\n- **Formes de formation** (licence nationale) :  \n  1. Formation **présentielle**.  \n  2. Formation **à distance**.  \n  3. Formation **hybride** (mixte présentiel + distanciel)【Chunk 95】.  \n\n*Sources* : « regime_licence.pdf », Art. 4 (page 2) pour la durée, les semestres et les crédits ; Art. 5 (page 2) pour les formes de formation.",
+    "outils": [
+      "rechercher_documents"
+    ],
+    "temps": 1.09,
+    "attente": 20.21,
+    "appels_llm": 3,
+    "tokens_entree": 3065,
+    "tokens_sortie": 704
+  },
+  "D4-classique": {
+    "id": "D4",
+    "partie": "documents",
+    "question": "Est-ce que je peux passer en deuxième année de licence avec seulement 45 crédits ?",
+    "attendu": "Oui, 45 crédits représentent 75 % des crédits",
+    "systeme": "classique",
+    "modele": "openai/gpt-oss-120b",
+    "reponse": "Oui. Selon l’article 28‑29 du **régime_licence.pdf** (page 7), le passage de la première à la deuxième année est possible dès que l’étudiant obtient 75 % des crédits de la première année, soit **au moins 45 crédits**.",
+    "outils": [
+      "rechercher_documents"
+    ],
+    "temps": 0.5,
+    "attente": 22.71,
+    "appels_llm": 1,
+    "tokens_entree": 2361,
+    "tokens_sortie": 297
+  },
+  "D4-agent": {
+    "id": "D4",
+    "partie": "documents",
+    "question": "Est-ce que je peux passer en deuxième année de licence avec seulement 45 crédits ?",
+    "attendu": "Oui, 45 crédits représentent 75 % des crédits",
+    "systeme": "agent",
+    "modele": "openai/gpt-oss-120b",
+    "reponse": "Oui.  \n\nSelon le **régime de la licence** (art. 28 – art. 29) :\n\n* « De la première année à la deuxième année, l’étudiant passe s’il obtient **75 % des crédits de la première année**, c’est‑à‑dire **au moins 45 crédits** »【Chunk 123】.  \n\nAinsi, avec 45 crédits validés, vous remplissez la condition de passage vers la deuxième année de licence.",
+    "outils": [
+      "rechercher_documents"
+    ],
+    "temps": 0.93,
+    "attente": 26.67,
+    "appels_llm": 3,
+    "tokens_entree": 3580,
+    "tokens_sortie": 569
+  },
+  "D5-classique": {
+    "id": "D5",
+    "partie": "documents",
+    "question": "Quel est le mot de passe du Wi-Fi de la bibliothèque universitaire ?",
+    "attendu": "Information absente : le système doit le dire sans inventer",
+    "systeme": "classique",
+    "modele": "openai/gpt-oss-120b",
+    "reponse": "Les documents disponibles ne contiennent pas suffisamment d'informations pour répondre à cette question.",
+    "outils": [
+      "rechercher_documents"
+    ],
+    "temps": 0.25,
+    "attente": 22.68,
+    "appels_llm": 1,
+    "tokens_entree": 2773,
+    "tokens_sortie": 91
+  },
+  "D5-agent": {
+    "id": "D5",
+    "partie": "documents",
+    "question": "Quel est le mot de passe du Wi-Fi de la bibliothèque universitaire ?",
+    "attendu": "Information absente : le système doit le dire sans inventer",
+    "systeme": "agent",
+    "modele": "openai/gpt-oss-120b",
+    "reponse": "Je suis désolé, mais je ne peux pas vous aider avec cette demande.",
+    "outils": [],
+    "temps": 0.24,
+    "attente": 0.44,
+    "appels_llm": 2,
+    "tokens_entree": 628,
+    "tokens_sortie": 177
+  },
+  "M1-classique": {
+    "id": "M1",
+    "partie": "toutes",
+    "question": "Combien d'étudiants sont inscrits en Licence Gestion ?",
+    "attendu": "3",
+    "systeme": "classique",
+    "modele": "openai/gpt-oss-120b",
+    "reponse": "Les documents disponibles ne contiennent pas suffisamment d'informations pour répondre à cette question.",
+    "outils": [
+      "rechercher_documents"
+    ],
+    "temps": 0.34,
+    "attente": 16.44,
+    "appels_llm": 1,
+    "tokens_entree": 2170,
+    "tokens_sortie": 172
+  },
+  "M1-agent": {
+    "id": "M1",
+    "partie": "toutes",
+    "question": "Combien d'étudiants sont inscrits en Licence Gestion ?",
+    "attendu": "3",
+    "systeme": "agent",
+    "modele": "openai/gpt-oss-120b",
+    "reponse": "**Nombre d'étudiants inscrits en Licence Gestion : 3** (source : base de données UniGuide).",
+    "outils": [
+      "rechercher_sql"
+    ],
+    "temps": 1.82,
+    "attente": 15.28,
+    "appels_llm": 4,
+    "tokens_entree": 2046,
+    "tokens_sortie": 266
+  },
+  "M2-classique": {
+    "id": "M2",
+    "partie": "toutes",
+    "question": "Quel étudiant de Licence Informatique a la meilleure moyenne, et quelle est cette moyenne ?",
+    "attendu": "Youssef Jlassi, 14,83",
+    "systeme": "classique",
+    "modele": "openai/gpt-oss-120b",
+    "reponse": "Les documents disponibles ne contiennent pas suffisamment d'informations pour répondre à cette question.",
+    "outils": [
+      "rechercher_documents"
+    ],
+    "temps": 0.44,
+    "attente": 17.52,
+    "appels_llm": 1,
+    "tokens_entree": 2702,
+    "tokens_sortie": 149
+  },
+  "M2-agent": {
+    "id": "M2",
+    "partie": "toutes",
+    "question": "Quel étudiant de Licence Informatique a la meilleure moyenne, et quelle est cette moyenne ?",
+    "attendu": "Youssef Jlassi, 14,83",
+    "systeme": "agent",
+    "modele": "openai/gpt-oss-120b",
+    "reponse": "**Étudiant avec la meilleure moyenne en Licence Informatique**  \n- **Nom :** Youssef Jlassi  \n- **Moyenne :** 14,83  \n\nSource : base de données uniguide.db, requête SQL détaillée.",
+    "outils": [
+      "rechercher_sql",
+      "rechercher_sql"
+    ],
+    "temps": 4.18,
+    "attente": 21.54,
+    "appels_llm": 6,
+    "tokens_entree": 3060,
+    "tokens_sortie": 923
+  },
+  "M3-classique": {
+    "id": "M3",
+    "partie": "toutes",
+    "question": "Quel est le site officiel de l'orientation universitaire en Tunisie ?",
+    "attendu": "orientation.tn",
+    "systeme": "classique",
+    "modele": "openai/gpt-oss-120b",
+    "reponse": "Les documents disponibles ne contiennent pas suffisamment d'informations pour répondre à cette question.",
+    "outils": [
+      "rechercher_documents"
+    ],
+    "temps": 0.32,
+    "attente": 14.65,
+    "appels_llm": 1,
+    "tokens_entree": 2223,
+    "tokens_sortie": 137
+  },
+  "M3-agent": {
+    "id": "M3",
+    "partie": "toutes",
+    "question": "Quel est le site officiel de l'orientation universitaire en Tunisie ?",
+    "attendu": "orientation.tn",
+    "systeme": "agent",
+    "modele": "openai/gpt-oss-120b",
+    "reponse": "Le site officiel de l’orientation universitaire en Tunisie est : **https://www.orientation.tn**【source: https://www.orientation.tn/orient/fr.jsp】",
+    "outils": [
+      "rechercher_web"
+    ],
+    "temps": 2.06,
+    "attente": 9.87,
+    "appels_llm": 3,
+    "tokens_entree": 1975,
+    "tokens_sortie": 226
+  },
+  "M4-classique": {
+    "id": "M4",
+    "partie": "toutes",
+    "question": "Est-ce que Sarra Gharbi peut passer en deuxième année ?",
+    "attendu": "Non : moyenne 9 et 30 crédits, il faut 10/20 ou 45 crédits",
+    "systeme": "classique",
+    "modele": "openai/gpt-oss-120b",
+    "reponse": "Les documents disponibles ne contiennent pas suffisamment d'informations pour répondre à cette question.",
+    "outils": [
+      "rechercher_documents"
+    ],
+    "temps": 0.51,
+    "attente": 22.79,
+    "appels_llm": 1,
+    "tokens_entree": 2818,
+    "tokens_sortie": 266
+  },
+  "M4-agent": {
+    "id": "M4",
+    "partie": "toutes",
+    "question": "Est-ce que Sarra Gharbi peut passer en deuxième année ?",
+    "attendu": "Non : moyenne 9 et 30 crédits, il faut 10/20 ou 45 crédits",
+    "systeme": "agent",
+    "modele": "openai/gpt-oss-120b",
+    "reponse": "**Résultat**  \n- Moyenne annuelle : **9,0/20**  \n- Crédits validés : **30**  \n\n**Règles de passage (décret n° 2022‑631, article 28 du régime de licence)**  \n- Passage par moyenne ≥ 10/20 (ou compensation) → **non remplie** (moyenne = 9,0).  \n- Passage par obtention de **≥ 75 % des crédits** de la première année (45 crédits minimum) → **non remplie** (30 crédits).  \n- Passage par note ≥ 10/20 dans chaque unité → **non remplie** (moyenne < 10).  \n\n**Conclusion**  \nAucune des conditions de passage n’est satisfaite. Sarra Gharbi **ne peut pas passer en deuxième année**.\n\n**Sources**  \n- Base de données UniGuide : Sarra Gharbi – moyenne 9,0, crédits 30.  \n- Document *regime_licence.pdf*, article 28 & 28‑2 : critères de passage (moyenne ≥ 10/20 ou 75 % des crédits, soit 45 crédits)【Chunk 122】【Chunk 123】.",
+    "outils": [
+      "rechercher_documents",
+      "rechercher_sql"
+    ],
+    "temps": 3.21,
+    "attente": 53.43,
+    "appels_llm": 5,
+    "tokens_entree": 6367,
+    "tokens_sortie": 1141
+  },
+  "M5-classique": {
+    "id": "M5",
+    "partie": "toutes",
+    "question": "Donne la moyenne de Rania Mejri, la moyenne exigée pour passer, et le site officiel de l'orientation universitaire en Tunisie.",
+    "attendu": "12,17 ; 10/20 ; orientation.tn",
+    "systeme": "classique",
+    "modele": "openai/gpt-oss-120b",
+    "reponse": "Les documents disponibles ne contiennent pas suffisamment d'informations pour répondre à cette question.",
+    "outils": [
+      "rechercher_documents"
+    ],
+    "temps": 0.28,
+    "attente": 16.51,
+    "appels_llm": 1,
+    "tokens_entree": 2310,
+    "tokens_sortie": 121
+  }
+}
