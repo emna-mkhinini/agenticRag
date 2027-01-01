@@ -169,7 +169,7 @@ Exemple de configuration pour Claude Desktop, avec le chemin du projet :
 ## Réalisé par
 
 - Emna Mkhinini
-- Ines Hamila
+- Ines Hmila
 
 La répartition du travail est dans [REPARTITION.md](REPARTITION.md).
 
