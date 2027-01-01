@@ -6,8 +6,8 @@ Modele : openai/gpt-oss-20b
 
 - Question : Combien d'etudiants y a-t-il en Licence Gestion ?
 - Outils utilises : aucun
-- Duree : 2.3 s
-- Verdict : A REVOIR : rechercher_sql non utilise
+- Duree : 0.3 s
+- Verdict : ERREUR : le LLM n'a pas repondu
 
 Reponse :
 
@@ -18,7 +18,7 @@ Desole, une erreur est survenue. Reessaie plus tard.
 - Question : Quelle est la moyenne de Ahmed Inconnu ?
 - Outils utilises : aucun
 - Duree : 0.1 s
-- Verdict : A REVOIR : rechercher_sql non utilise
+- Verdict : ERREUR : le LLM n'a pas repondu
 
 Reponse :
 
@@ -29,7 +29,7 @@ Desole, une erreur est survenue. Reessaie plus tard.
 - Question : Est-ce que Amine Trabelsi peut passer en deuxieme annee ?
 - Outils utilises : aucun
 - Duree : 0.1 s
-- Verdict : A REVOIR : rechercher_sql non utilise
+- Verdict : ERREUR : le LLM n'a pas repondu
 
 Reponse :
 
@@ -40,7 +40,7 @@ Desole, une erreur est survenue. Reessaie plus tard.
 - Question : Donne la moyenne de Rania Mejri, la moyenne exigee par le reglement pour passer, et le site officiel de l'orientation universitaire en Tunisie.
 - Outils utilises : aucun
 - Duree : 0.1 s
-- Verdict : A REVOIR : rechercher_sql non utilise
+- Verdict : ERREUR : le LLM n'a pas repondu
 
 Reponse :
 
@@ -51,7 +51,7 @@ Desole, une erreur est survenue. Reessaie plus tard.
 - Question : Quelle est la moyenne de Sarra Gharbi ?
 - Outils utilises : aucun
 - Duree : 0.1 s
-- Verdict : A REVOIR : rechercher_sql non utilise
+- Verdict : ERREUR : le LLM n'a pas repondu
 
 Reponse :
 
@@ -62,7 +62,7 @@ Desole, une erreur est survenue. Reessaie plus tard.
 - Question : Dans quelle filiere est-elle inscrite ?
 - Outils utilises : aucun
 - Duree : 0.1 s
-- Verdict : A REVOIR : 'Informatique' absent de la reponse
+- Verdict : ERREUR : le LLM n'a pas repondu
 
 Reponse :
 
@@ -72,8 +72,8 @@ Desole, une erreur est survenue. Reessaie plus tard.
 
 - Question : Combien de credits faut-il pour passer de la premiere a la deuxieme annee ?
 - Outils utilises : aucun
-- Duree : 0.2 s
-- Verdict : A REVOIR : rechercher_documents non utilise
+- Duree : 0.1 s
+- Verdict : ERREUR : le LLM n'a pas repondu
 
 Reponse :
 
@@ -84,7 +84,7 @@ Desole, une erreur est survenue. Reessaie plus tard.
 - Question : Cherche sur le Web le site officiel de l'orientation universitaire en Tunisie.
 - Outils utilises : aucun
 - Duree : 0.1 s
-- Verdict : A REVOIR : rechercher_web non utilise
+- Verdict : ERREUR : le LLM n'a pas repondu
 
 Reponse :
 
@@ -95,7 +95,7 @@ Desole, une erreur est survenue. Reessaie plus tard.
 - Question : Donne-moi une recette de couscous.
 - Outils utilises : aucun
 - Duree : 0.1 s
-- Verdict : OK
+- Verdict : ERREUR : le LLM n'a pas repondu
 
 Reponse :
 
