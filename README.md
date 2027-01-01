@@ -96,7 +96,7 @@ L'ancien RAG classique est toujours disponible :
 La base SQLite contient trois tables reliées par des clés étrangères :
 
 ```text
-filieres (3) --< etudiants (8) --< notes (24)
+filieres (5) --< etudiants (20) --< notes (60)
 ```
 
 Scripts : `database/schema.sql` (création) et `database/seed.sql`

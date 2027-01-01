@@ -29,7 +29,7 @@ async def main():
             resultat = await session.call_tool("interroger_base", {
                 "requete": "SELECT COUNT(*) AS nombre FROM etudiants"
             })
-            assert "'nombre': 8" in resultat.content[0].text
+            assert "'nombre': 20" in resultat.content[0].text
             print("OK : base lue :", resultat.content[0].text)
 
             # 3. Ecriture refusee
